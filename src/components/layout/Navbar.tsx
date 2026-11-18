@@ -14,7 +14,6 @@ const NAV_LINKS = [
   { to: "/services", label: "Services" },
   { to: "/projects", label: "Projects" },
   { to: "/process", label: "Our Process" },
-  { to: "/pricing", label: "Pricing" },
   { to: "/contact", label: "Contact" },
 ];
 

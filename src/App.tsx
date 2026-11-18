@@ -10,7 +10,6 @@ const ProjectDetail = lazy(() =>
   import("@/pages/ProjectDetail").then((m) => ({ default: m.ProjectDetail }))
 );
 const Process = lazy(() => import("@/pages/Process").then((m) => ({ default: m.Process })));
-const Pricing = lazy(() => import("@/pages/Pricing").then((m) => ({ default: m.Pricing })));
 const Contact = lazy(() => import("@/pages/Contact").then((m) => ({ default: m.Contact })));
 const GetAQuote = lazy(() => import("@/pages/GetAQuote").then((m) => ({ default: m.GetAQuote })));
 
@@ -50,11 +49,6 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     title: `Our Process — ${SITE_NAME}`,
     description:
       "From initial consultation to final handover — discover the four-step design process behind every Lines & Designs project.",
-  },
-  "/pricing": {
-    title: `Pricing — ${SITE_NAME}`,
-    description:
-      "Transparent architectural design and home construction packages from Lines & Designs — per-square-foot rates, no surprises.",
   },
   "/contact": {
     title: `Contact Us — ${SITE_NAME}`,
@@ -134,14 +128,6 @@ export default function App() {
             element={
               <Suspense fallback={<RouteFallback />}>
                 <Process />
-              </Suspense>
-            }
-          />
-          <Route
-            path="pricing"
-            element={
-              <Suspense fallback={<RouteFallback />}>
-                <Pricing />
               </Suspense>
             }
           />

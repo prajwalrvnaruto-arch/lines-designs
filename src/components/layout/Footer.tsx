@@ -16,7 +16,6 @@ const FOOTER_LINKS = [
   { to: "/services", label: "Services" },
   { to: "/projects", label: "Projects" },
   { to: "/process", label: "Our Process" },
-  { to: "/pricing", label: "Pricing" },
   { to: "/contact", label: "Contact" },
   { to: "/get-a-quote", label: "Get a Quote" },
 ];
