@@ -59,7 +59,6 @@ export const SERVICES: Service[] = [
     features: [
       "Detailed quantity & cost estimates",
       "Material & brand specification",
-      "Itemised bill of quantities",
       "Budget planning & phasing",
     ],
   },
@@ -92,6 +91,7 @@ export const SERVICES: Service[] = [
       "Home interiors",
       "Shop interiors",
       "Corporate house interiors",
+      "Painting of walls",
       "Landscaping",
       "Wallpapers",
       "Paving of stones",

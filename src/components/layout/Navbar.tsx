@@ -91,8 +91,17 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-5 sm:px-8">
-        {/* Brand */}
-        <Link to="/" className="relative z-[51] flex items-center" aria-label="Lines & Designs — Home">
+        {/* Brand — also scrolls to top when already on the home page */}
+        <Link
+          to="/"
+          className="relative z-[51] flex items-center"
+          aria-label="Lines & Designs — Home"
+          onClick={() => {
+            if (location.pathname === "/") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+        >
           <Logo className="text-xl sm:text-2xl" animated={logoAnimated} />
         </Link>
 

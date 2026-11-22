@@ -60,7 +60,7 @@ export function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="relative mx-auto flex min-h-dvh max-w-7xl flex-col justify-end px-5 pb-20 pt-32 sm:px-8 sm:pb-28"
+          className="relative mx-auto flex min-h-dvh max-w-7xl flex-col justify-end px-5 pb-24 pt-32 sm:px-8 sm:pb-32"
         >
           <motion.p
             variants={item}
@@ -115,6 +115,25 @@ export function Hero() {
             </Link>
           </motion.div>
         </motion.div>
+
+        {/* Fourwallz partner logo — bottom left in both desktop & mobile */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 sm:bottom-7">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <a
+              href="https://fourwallz.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pointer-events-auto inline-flex items-center transition-opacity hover:opacity-80"
+              aria-label="Fourwallz website"
+            >
+              <img
+                src="/assets/brand/fourwallz-logo.png"
+                alt="Fourwallz"
+                className="h-7 w-auto object-contain drop-shadow-md sm:h-9"
+              />
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* Running branding ticker strip — below the fold hero */}
