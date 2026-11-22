@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
       "A two-storey family villa built around a double-height stone-clad atrium with a water feature, finished in walnut, white lacquer and soft cove lighting.",
     outcome:
       "A handleless walnut-and-white kitchen, a mural-wall family lounge, study joinery with lit shelving, a timber staircase with glass balustrade, and bedrooms with wallpaper feature walls and full-height wardrobes.",
-    cover: "/assets/deliveries/contemporary-duplex-villa/11-living.webp",
+    cover: "/assets/deliveries/contemporary-duplex-villa/01-exterior.webp",
     images: DELIVERY_PHOTOS["contemporary-duplex-villa"],
   },
 
