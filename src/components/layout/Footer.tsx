@@ -7,8 +7,7 @@ import {
   BUSINESS_PHONE_SECONDARY,
   BUSINESS_PHONE_SECONDARY_RAW,
   BUSINESS_EMAIL,
-  BUSINESS_ADDRESS_LINE1,
-  BUSINESS_ADDRESS_LINE2,
+  BUSINESS_ADDRESS_LINES,
   BUSINESS_HOURS,
 } from "@/lib/utils";
 import { Logo } from "@/components/shared/Logo";
@@ -86,10 +85,12 @@ export function Footer() {
             <ul className="mt-6 space-y-4 font-sans text-sm text-ivory/70">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-oak" />
-                <span>
-                  {BUSINESS_ADDRESS_LINE1}
-                  <br />
-                  {BUSINESS_ADDRESS_LINE2}
+                <span className="leading-relaxed">
+                  {BUSINESS_ADDRESS_LINES.map((line, idx) => (
+                    <span key={idx} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </span>
               </li>
               <li>

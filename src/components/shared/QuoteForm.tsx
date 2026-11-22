@@ -19,7 +19,13 @@ import {
 } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { FieldError } from "@/components/shared/FieldError";
-import { invalidEmailMessage, invalidPhoneMessage } from "@/lib/validation";
+import {
+  invalidNameMessage,
+  invalidEmailMessage,
+  invalidPhoneMessage,
+  invalidLocationMessage,
+  invalidDetailsMessage,
+} from "@/lib/validation";
 
 export const PROJECT_TYPES = [
   "Architecture",
@@ -59,6 +65,7 @@ export function QuoteForm({ compact = false, className, initialProjectType = "" 
   const locationRef = React.useRef<HTMLInputElement>(null);
   const detailsRef = React.useRef<HTMLTextAreaElement>(null);
   const projectTypeTriggerRef = React.useRef<HTMLButtonElement>(null);
+  const budgetTriggerRef = React.useRef<HTMLButtonElement>(null);
 
   /** Drop one field's error as the visitor corrects it. */
   function clearError(field: string) {
@@ -71,27 +78,42 @@ export function QuoteForm({ compact = false, className, initialProjectType = "" 
     const name = nameRef.current?.value.trim() ?? "";
     const phone = phoneRef.current?.value.trim() ?? "";
     const email = emailRef.current?.value.trim() ?? "";
+    const location = locationRef.current?.value.trim() ?? "";
+    const details = detailsRef.current?.value.trim() ?? "";
 
-    if (!name) next.name = "Please tell us your name.";
-    else if (name.length < 2) next.name = "Please enter at least two characters.";
-    if (!phone) next.phone = "We need a phone number to reach you.";
-    else {
-      const msg = invalidPhoneMessage(phone);
-      if (msg) next.phone = msg;
-    }
-    if (email) {
-      const msg = invalidEmailMessage(email);
-      if (msg) next.email = msg;
-    }
+    const nameErr = invalidNameMessage(name);
+    if (nameErr) next.name = nameErr;
+
+    const phoneErr = invalidPhoneMessage(phone);
+    if (phoneErr) next.phone = phoneErr;
+
+    const emailErr = invalidEmailMessage(email);
+    if (emailErr) next.email = emailErr;
+
     if (!projectType) next.projectType = "Please choose a project type.";
+
+    const locErr = invalidLocationMessage(location);
+    if (locErr) next.location = locErr;
+
+    if (!budget) next.budget = "Please choose an estimated budget range.";
+
+    const detErr = invalidDetailsMessage(details, 10);
+    if (detErr) next.details = detErr;
 
     setErrors(next);
 
-    const firstInvalid = (["name", "phone", "email", "projectType"] as const).find((f) => next[f]);
+    const firstInvalid = (
+      ["name", "phone", "email", "projectType", "location", "budget", "details"] as const
+    ).find((f) => next[f]);
+
     if (firstInvalid) {
-      const refs = { name: nameRef, phone: phoneRef, email: emailRef } as const;
-      if (firstInvalid === "projectType") projectTypeTriggerRef.current?.focus();
-      else refs[firstInvalid].current?.focus();
+      if (firstInvalid === "name") nameRef.current?.focus();
+      else if (firstInvalid === "phone") phoneRef.current?.focus();
+      else if (firstInvalid === "email") emailRef.current?.focus();
+      else if (firstInvalid === "projectType") projectTypeTriggerRef.current?.focus();
+      else if (firstInvalid === "location") locationRef.current?.focus();
+      else if (firstInvalid === "budget") budgetTriggerRef.current?.focus();
+      else if (firstInvalid === "details") detailsRef.current?.focus();
     }
     return Object.keys(next).length === 0;
   }
@@ -247,12 +269,28 @@ export function QuoteForm({ compact = false, className, initialProjectType = "" 
             name="location"
             ref={locationRef}
             placeholder="e.g. Indiranagar, Bengaluru"
+            aria-invalid={errors.location ? true : undefined}
+            aria-describedby={errors.location ? "qf-location-error" : undefined}
+            onChange={() => clearError("location")}
           />
+          <FieldError id="qf-location-error" message={errors.location} />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="qf-budget">Estimated Budget</Label>
-          <Select value={budget} onValueChange={setBudget}>
-            <SelectTrigger id="qf-budget" name="budget">
+          <Select
+            value={budget}
+            onValueChange={(v) => {
+              setBudget(v);
+              clearError("budget");
+            }}
+          >
+            <SelectTrigger
+              ref={budgetTriggerRef}
+              id="qf-budget"
+              name="budget"
+              aria-invalid={errors.budget ? true : undefined}
+              aria-describedby={errors.budget ? "qf-budget-error" : undefined}
+            >
               <SelectValue placeholder="Select budget range" />
             </SelectTrigger>
             <SelectContent>
@@ -263,6 +301,7 @@ export function QuoteForm({ compact = false, className, initialProjectType = "" 
               ))}
             </SelectContent>
           </Select>
+          <FieldError id="qf-budget-error" message={errors.budget} />
         </div>
       </div>
 
@@ -272,8 +311,13 @@ export function QuoteForm({ compact = false, className, initialProjectType = "" 
           id="qf-details"
           name="details"
           ref={detailsRef}
+          rows={4}
           placeholder="Tell us about your space — rooms, size, timeline, or any ideas you already have."
+          aria-invalid={errors.details ? true : undefined}
+          aria-describedby={errors.details ? "qf-details-error" : undefined}
+          onChange={() => clearError("details")}
         />
+        <FieldError id="qf-details-error" message={errors.details} />
       </div>
 
       <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">

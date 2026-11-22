@@ -53,7 +53,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/contact": {
     title: `Contact Us — ${SITE_NAME}`,
     description:
-      "Get in touch with Lines & Designs in Bengaluru — phone, email, WhatsApp, or visit our studio on Richmond Road.",
+      "Get in touch with Lines & Designs in Bengaluru — phone, email, WhatsApp, or visit our studio in Kothanur, Bengaluru.",
   },
   "/get-a-quote": {
     title: `Get a Quote — ${SITE_NAME}`,

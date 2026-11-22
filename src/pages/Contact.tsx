@@ -7,8 +7,7 @@ import {
   BUSINESS_PHONE_SECONDARY,
   BUSINESS_PHONE_SECONDARY_RAW,
   BUSINESS_EMAIL,
-  BUSINESS_ADDRESS_LINE1,
-  BUSINESS_ADDRESS_LINE2,
+  BUSINESS_ADDRESS_LINES,
   BUSINESS_HOURS,
   GOOGLE_MAPS_EMBED_URL,
   FORM_ENDPOINT,
@@ -31,7 +30,12 @@ import {
 } from "@/components/ui/select";
 import { PROJECT_TYPES } from "@/components/shared/QuoteForm";
 import { FieldError } from "@/components/shared/FieldError";
-import { invalidEmailMessage, invalidPhoneMessage } from "@/lib/validation";
+import {
+  invalidNameMessage,
+  invalidEmailMessage,
+  invalidPhoneMessage,
+  invalidDetailsMessage,
+} from "@/lib/validation";
 
 function ContactForm() {
   const [status, setStatus] = React.useState<"idle" | "submitting" | "sent">("idle");
@@ -51,25 +55,31 @@ function ContactForm() {
     const phone = form.querySelector<HTMLInputElement>('[name="phone"]')?.value.trim() ?? "";
     const message = form.querySelector<HTMLTextAreaElement>('[name="message"]')?.value.trim() ?? "";
 
-    if (!name) next.name = "Please tell us your name.";
-    else if (name.length < 2) next.name = "Please enter at least two characters.";
-    if (phone) {
-      const msg = invalidPhoneMessage(phone);
-      if (msg) next.phone = msg;
+    const nameErr = invalidNameMessage(name);
+    if (nameErr) next.name = nameErr;
+
+    const phoneErr = invalidPhoneMessage(phone);
+    if (phoneErr) next.phone = phoneErr;
+
+    const emailErr = invalidEmailMessage(email);
+    if (emailErr) next.email = emailErr;
+
+    if (!service) {
+      next.service = "Please select a service interest.";
     }
-    if (!email) next.email = "We need an email to reply to.";
-    else {
-      const msg = invalidEmailMessage(email);
-      if (msg) next.email = msg;
-    }
-    if (!message) next.message = "Please add a few words about your project.";
-    else if (message.length < 10) next.message = "Please add a little more detail (at least 10 characters).";
+
+    const msgErr = invalidDetailsMessage(message, 10);
+    if (msgErr) next.message = msgErr;
 
     setErrors(next);
 
-    const firstInvalid = (["name", "email", "phone", "message"] as const).find((f) => next[f]);
+    const firstInvalid = (["name", "phone", "email", "service", "message"] as const).find((f) => next[f]);
     if (firstInvalid) {
-      form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${firstInvalid}"]`)?.focus();
+      if (firstInvalid === "service") {
+        form.querySelector<HTMLButtonElement>("#ct-service")?.focus();
+      } else {
+        form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${firstInvalid}"]`)?.focus();
+      }
     }
     return Object.keys(next).length === 0;
   }
@@ -159,8 +169,13 @@ function ContactForm() {
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="ct-service">Service Interest</Label>
-        <Select value={service} onValueChange={setService}>
-          <SelectTrigger id="ct-service" name="service_interest">
+        <Select value={service} onValueChange={(v) => { setService(v); clearError("service"); }}>
+          <SelectTrigger
+            id="ct-service"
+            name="service_interest"
+            aria-invalid={errors.service ? true : undefined}
+            aria-describedby={errors.service ? "ct-service-error" : undefined}
+          >
             <SelectValue placeholder="What are you interested in?" />
           </SelectTrigger>
           <SelectContent>
@@ -171,6 +186,7 @@ function ContactForm() {
             ))}
           </SelectContent>
         </Select>
+        <FieldError id="ct-service-error" message={errors.service} />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="ct-message">Message</Label>
@@ -286,12 +302,14 @@ export function Contact() {
               </span>
               <div>
                 <p className="font-sans text-[0.68rem] uppercase tracking-[0.2em] text-muted">Studio</p>
-                <p className="mt-1 font-serif text-xl font-medium leading-snug text-charcoal">
-                  {BUSINESS_ADDRESS_LINE1}
-                  <br />
-                  {BUSINESS_ADDRESS_LINE2}
-                </p>
-                <p className="mt-1 font-sans text-xs text-muted justify-between">
+                <div className="mt-1 font-serif text-xl font-medium leading-relaxed text-charcoal">
+                  {BUSINESS_ADDRESS_LINES.map((line, idx) => (
+                    <span key={idx} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-2 font-sans text-xs text-muted">
                   View on the map below · appointments recommended.
                 </p>
               </div>
@@ -314,7 +332,7 @@ export function Contact() {
         <AnimatedSection className="mt-16">
           <div className="overflow-hidden rounded-3xl border border-charcoal/8 shadow-sm">
             <iframe
-              title="Lines & Designs — Richmond Road, Bengaluru"
+              title="Lines & Designs — Kothanur, Bengaluru"
               src={GOOGLE_MAPS_EMBED_URL}
               className="h-[26rem] w-full"
               loading="lazy"
