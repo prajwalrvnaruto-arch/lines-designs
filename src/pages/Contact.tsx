@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, Clock3, Send } from "lucide-react";
 import {
   BUSINESS_PHONE,
+  BUSINESS_PHONE_RAW,
+  BUSINESS_PHONE_SECONDARY,
+  BUSINESS_PHONE_SECONDARY_RAW,
   BUSINESS_EMAIL,
   BUSINESS_ADDRESS_LINE1,
   BUSINESS_ADDRESS_LINE2,
@@ -235,21 +238,31 @@ export function Contact() {
 
           {/* Details */}
           <div className="space-y-4">
-            <a
-              href="tel:+918041238890"
-              className="group flex items-start gap-5 rounded-3xl border border-charcoal/8 bg-cream p-7 transition-colors hover:border-oak/40"
-            >
+            <div className="group flex items-start gap-5 rounded-3xl border border-charcoal/8 bg-cream p-7 transition-colors hover:border-oak/40">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-oak/15 text-oak-dark">
                 <Phone className="h-5 w-5" />
               </span>
               <div>
                 <p className="font-sans text-[0.68rem] uppercase tracking-[0.2em] text-muted">Call us</p>
-                <p className="mt-1 font-serif text-xl font-medium text-charcoal">{BUSINESS_PHONE}</p>
+                <div className="mt-1 flex flex-col gap-1">
+                  <a
+                    href={`tel:${BUSINESS_PHONE_RAW}`}
+                    className="font-serif text-xl font-medium text-charcoal hover:text-oak-dark transition-colors"
+                  >
+                    {BUSINESS_PHONE}
+                  </a>
+                  <a
+                    href={`tel:${BUSINESS_PHONE_SECONDARY_RAW}`}
+                    className="font-serif text-xl font-medium text-charcoal hover:text-oak-dark transition-colors"
+                  >
+                    {BUSINESS_PHONE_SECONDARY}
+                  </a>
+                </div>
                 <p className="mt-1 font-sans text-xs text-muted">
                   Tap to call — we answer during studio hours.
                 </p>
               </div>
-            </a>
+            </div>
 
             <a
               href={`mailto:${BUSINESS_EMAIL}`}

@@ -123,13 +123,13 @@ export function Hero() {
               href="https://fourwallz.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="pointer-events-auto inline-flex items-center transition-opacity hover:opacity-80"
+              className="pointer-events-auto inline-flex items-center transition-opacity hover:opacity-85"
               aria-label="Fourwallz website"
             >
               <img
                 src="/assets/brand/fourwallz-logo.png"
                 alt="Fourwallz"
-                className="h-7 w-auto object-contain drop-shadow-md sm:h-9"
+                className="h-7 w-auto object-contain brightness-150 contrast-110 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] sm:h-9"
               />
             </a>
           </div>

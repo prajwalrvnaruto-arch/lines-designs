@@ -3,6 +3,9 @@ import { MapPin, Phone, Mail, Instagram, Facebook, ArrowUpRight } from "lucide-r
 import {
   BUSINESS_NAME,
   BUSINESS_PHONE,
+  BUSINESS_PHONE_RAW,
+  BUSINESS_PHONE_SECONDARY,
+  BUSINESS_PHONE_SECONDARY_RAW,
   BUSINESS_EMAIL,
   BUSINESS_ADDRESS_LINE1,
   BUSINESS_ADDRESS_LINE2,
@@ -90,13 +93,23 @@ export function Footer() {
                 </span>
               </li>
               <li>
-                <a
-                  href="tel:+918041238890"
-                  className="flex items-center gap-3 transition-colors hover:text-ivory"
-                >
-                  <Phone className="h-4.5 w-4.5 shrink-0 text-oak" />
-                  {BUSINESS_PHONE}
-                </a>
+                <div className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-4.5 w-4.5 shrink-0 text-oak" />
+                  <div className="flex flex-col gap-1.5">
+                    <a
+                      href={`tel:${BUSINESS_PHONE_RAW}`}
+                      className="transition-colors hover:text-ivory"
+                    >
+                      {BUSINESS_PHONE}
+                    </a>
+                    <a
+                      href={`tel:${BUSINESS_PHONE_SECONDARY_RAW}`}
+                      className="transition-colors hover:text-ivory"
+                    >
+                      {BUSINESS_PHONE_SECONDARY}
+                    </a>
+                  </div>
+                </div>
               </li>
               <li>
                 <a

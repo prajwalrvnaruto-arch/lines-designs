@@ -5,9 +5,9 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/** Format a phone number for wa.me deep links. */
+/** Format a phone number for wa.me deep links (digits only in international format). */
 export function waPhone(raw: string) {
-  return raw.replace(/[^+\d]/g, "");
+  return raw.replace(/\D/g, "");
 }
 
 /** Build a WhatsApp deep-link with a pre-filled message. */
@@ -20,7 +20,10 @@ export function waLink(message: string) {
 /* ------------------------------------------------------------------ */
 
 export const BUSINESS_NAME = "Lines & Designs";
-export const BUSINESS_PHONE = "+91 80 4123 8890";
+export const BUSINESS_PHONE = "+91 90362 30549";
+export const BUSINESS_PHONE_RAW = "+919036230549";
+export const BUSINESS_PHONE_SECONDARY = "+91 95356 14462";
+export const BUSINESS_PHONE_SECONDARY_RAW = "+919535614462";
 export const BUSINESS_EMAIL = "studio@linesanddesigns.in";
 export const BUSINESS_ADDRESS_LINE1 = "No. 42, 2nd Floor, Prestige Centre";
 export const BUSINESS_ADDRESS_LINE2 = "Richmond Road, Bengaluru 560025";

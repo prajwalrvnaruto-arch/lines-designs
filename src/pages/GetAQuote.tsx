@@ -2,7 +2,7 @@ import { ShieldCheck, MessageCircle, Phone, Clock3 } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { QuoteForm } from "@/components/shared/QuoteForm";
-import { BUSINESS_PHONE, BUSINESS_HOURS, waLink, BUSINESS_NAME } from "@/lib/utils";
+import { BUSINESS_PHONE, BUSINESS_PHONE_RAW, BUSINESS_HOURS, waLink, BUSINESS_NAME } from "@/lib/utils";
 
 export function GetAQuote() {
   return (
@@ -66,7 +66,7 @@ export function GetAQuote() {
 
             <AnimatedSection delay={0.2}>
               <a
-                href="tel:+918041238890"
+                href={`tel:${BUSINESS_PHONE_RAW}`}
                 className="flex items-center gap-4 rounded-3xl border border-charcoal/8 bg-cream p-6 transition-colors hover:border-oak/40"
               >
                 <Phone className="h-5 w-5 text-oak-dark" />

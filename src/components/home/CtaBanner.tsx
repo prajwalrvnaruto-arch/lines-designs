@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { QuoteModal } from "@/components/shared/QuoteModal";
 import { ArrowRight, Phone } from "lucide-react";
-import { BUSINESS_PHONE } from "@/lib/utils";
+import { BUSINESS_PHONE, BUSINESS_PHONE_RAW } from "@/lib/utils";
 
 export function CtaBanner() {
   return (
@@ -44,7 +44,7 @@ export function CtaBanner() {
             }
           />
           <a
-            href="tel:+918041238890"
+            href={`tel:${BUSINESS_PHONE_RAW}`}
             className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-ivory/35 px-9 font-sans text-base font-medium text-ivory backdrop-blur-sm transition-all duration-300 hover:border-ivory hover:bg-ivory/10"
           >
             <Phone className="h-4 w-4" />
