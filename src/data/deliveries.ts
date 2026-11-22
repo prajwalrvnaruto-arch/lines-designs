@@ -56,16 +56,6 @@ export const DELIVERY_PHOTOS: Record<string, string[]> = {
     "/assets/deliveries/contemporary-duplex-villa/61-bathroom.webp",
     "/assets/deliveries/contemporary-duplex-villa/62-bathroom.webp",
   ],
-  "mango-orchard-farmhouse": [
-    "/assets/deliveries/mango-orchard-farmhouse/01-exterior.webp",
-    "/assets/deliveries/mango-orchard-farmhouse/02-garden.webp",
-    "/assets/deliveries/mango-orchard-farmhouse/05-verandah.webp",
-    "/assets/deliveries/mango-orchard-farmhouse/06-verandah.webp",
-    "/assets/deliveries/mango-orchard-farmhouse/07-living.webp",
-    "/assets/deliveries/mango-orchard-farmhouse/08-living.webp",
-    "/assets/deliveries/mango-orchard-farmhouse/09-dining.webp",
-    "/assets/deliveries/mango-orchard-farmhouse/10-bedroom.webp",
-  ],
   "exposed-brick-farmhouse": [
     "/assets/deliveries/exposed-brick-farmhouse/00-tour.mp4",
     "/assets/deliveries/exposed-brick-farmhouse/01-exterior.webp",
@@ -86,6 +76,16 @@ export const DELIVERY_PHOTOS: Record<string, string[]> = {
     "/assets/deliveries/exposed-brick-farmhouse/19-bedroom.webp",
     "/assets/deliveries/exposed-brick-farmhouse/20-bedroom.webp",
     "/assets/deliveries/exposed-brick-farmhouse/21-bedroom.webp",
+  ],
+  "mango-orchard-farmhouse": [
+    "/assets/deliveries/mango-orchard-farmhouse/01-exterior.webp",
+    "/assets/deliveries/mango-orchard-farmhouse/02-garden.webp",
+    "/assets/deliveries/mango-orchard-farmhouse/05-verandah.webp",
+    "/assets/deliveries/mango-orchard-farmhouse/06-verandah.webp",
+    "/assets/deliveries/mango-orchard-farmhouse/07-living.webp",
+    "/assets/deliveries/mango-orchard-farmhouse/08-living.webp",
+    "/assets/deliveries/mango-orchard-farmhouse/09-dining.webp",
+    "/assets/deliveries/mango-orchard-farmhouse/10-bedroom.webp",
   ],
   "pavilion-farm-cottage": [
     "/assets/deliveries/pavilion-farm-cottage/00-tour.mp4",

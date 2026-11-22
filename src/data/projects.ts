@@ -33,18 +33,18 @@ export const PROJECTS: Project[] = [
 
   /* ── Farmhouse ────────────────────────────────────────────────── */
   {
-    // On-site delivery photos: public/assets/deliveries/pavilion-farm-cottage
-    id: "pavilion-farm-cottage",
-    title: "Pavilion Farm Cottage",
+    // On-site delivery photos: public/assets/deliveries/exposed-brick-farmhouse
+    id: "exposed-brick-farmhouse",
+    title: "Exposed-Brick Farmhouse",
     location: "Karnataka",
     category: "Farmhouse",
     year: "2026",
     brief:
-      "A compact two-storey cottage in red brick, crowned with an open-sided pavilion terrace under a tiled hip roof.",
+      "A farmhouse with a hip-roofed rooftop pavilion, brick-clad walls and stepping-stone landscaping laid into fresh lawns.",
     outcome:
-      "A lawn-front verandah with granite pillars and a patterned-tile ceiling, and a string-lit rooftop pavilion for evenings outdoors.",
-    cover: "/assets/deliveries/pavilion-farm-cottage/01-exterior.webp",
-    images: DELIVERY_PHOTOS["pavilion-farm-cottage"],
+      "Brick-walled bedrooms with warm wall lights, an open living and dining hall, and a black-steel staircase up to a covered terrace with a patterned ceiling.",
+    cover: "/assets/deliveries/exposed-brick-farmhouse/01-exterior.webp",
+    images: DELIVERY_PHOTOS["exposed-brick-farmhouse"],
   },
   {
     // On-site delivery photos: public/assets/deliveries/mango-orchard-farmhouse
@@ -61,17 +61,17 @@ export const PROJECTS: Project[] = [
     images: DELIVERY_PHOTOS["mango-orchard-farmhouse"],
   },
   {
-    // On-site delivery photos: public/assets/deliveries/exposed-brick-farmhouse
-    id: "exposed-brick-farmhouse",
-    title: "Exposed-Brick Farmhouse",
+    // On-site delivery photos: public/assets/deliveries/pavilion-farm-cottage
+    id: "pavilion-farm-cottage",
+    title: "Pavilion Farm Cottage",
     location: "Karnataka",
     category: "Farmhouse",
     year: "2026",
     brief:
-      "A farmhouse with a hip-roofed rooftop pavilion, brick-clad walls and stepping-stone landscaping laid into fresh lawns.",
+      "A compact two-storey cottage in red brick, crowned with an open-sided pavilion terrace under a tiled hip roof.",
     outcome:
-      "Brick-walled bedrooms with warm wall lights, an open living and dining hall, and a black-steel staircase up to a covered terrace with a patterned ceiling.",
-    cover: "/assets/deliveries/exposed-brick-farmhouse/01-exterior.webp",
-    images: DELIVERY_PHOTOS["exposed-brick-farmhouse"],
+      "A lawn-front verandah with granite pillars and a patterned-tile ceiling, and a string-lit rooftop pavilion for evenings outdoors.",
+    cover: "/assets/deliveries/pavilion-farm-cottage/01-exterior.webp",
+    images: DELIVERY_PHOTOS["pavilion-farm-cottage"],
   },
 ];

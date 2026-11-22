@@ -7,10 +7,10 @@ import { ProjectCard } from "@/components/shared/ProjectCard";
 
 // First id gets the large feature card.
 const FEATURED_IDS = [
-  "pavilion-farm-cottage",
   "contemporary-duplex-villa",
-  "mango-orchard-farmhouse",
   "exposed-brick-farmhouse",
+  "mango-orchard-farmhouse",
+  "pavilion-farm-cottage",
 ];
 
 // Card images used only in this section; other pages keep each project's default cover.
