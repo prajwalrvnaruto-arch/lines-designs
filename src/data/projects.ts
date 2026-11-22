@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
       "A single-storey farmhouse set among mature mango trees, with exposed-brick walls, a shaded verandah and a steel-framed rooftop deck.",
     outcome:
       "Stone pathways, a fire-pit courtyard and garden benches outside; inside, exposed brick, teak-toned furniture and an open living and dining hall.",
-    cover: "/assets/deliveries/mango-orchard-farmhouse/IMG-20261122-WA0015.jpg",
+    cover: "/assets/deliveries/mango-orchard-farmhouse/01-exterior.jpg",
     images: DELIVERY_PHOTOS["mango-orchard-farmhouse"],
   },
   {
