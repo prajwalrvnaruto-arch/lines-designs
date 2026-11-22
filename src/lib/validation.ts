@@ -3,10 +3,6 @@
  * Kept in one place so both forms surface identical, on-brand messages.
  */
 
-/** Indian mobile number: 10 digits starting 6–9, optionally with +91 / 91 / 0 prefix. */
-const MOBILE_ONLY_RE = /^[6-9]\d{9}$/;
-const MOBILE_WITH_PREFIX_RE = /^(?:0|91|\+91)[6-9]\d{9}$/;
-
 const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const NAME_RE = /^[a-zA-Z\s.'-]+$/;
 
@@ -19,12 +15,19 @@ export function invalidNameMessage(value: string): string {
   return "";
 }
 
-/** Returns a human message when the phone value is invalid, else "". */
+/** Indian mobile number: 10 digits starting 6–9, optionally with +91 / 91 / 0 prefix. */
 export function invalidPhoneMessage(value: string): string {
   const trimmed = value.trim();
   if (!trimmed) return "Please enter your phone number.";
   const digits = trimmed.replace(/\D/g, "");
-  if (!MOBILE_ONLY_RE.test(digits) && !MOBILE_WITH_PREFIX_RE.test(trimmed.replace(/\s+/g, ""))) {
+  
+  // Accept: 10 digits (9876543210), 11 digits starting with 0, or 12 digits starting with 91
+  const isValidLengthAndPrefix =
+    (digits.length === 10 && /^[6-9]\d{9}$/.test(digits)) ||
+    (digits.length === 11 && /^0[6-9]\d{9}$/.test(digits)) ||
+    (digits.length === 12 && /^91[6-9]\d{9}$/.test(digits));
+
+  if (!isValidLengthAndPrefix) {
     return "Enter a valid 10-digit mobile number, e.g. +91 90362 30549.";
   }
   // Disallow 10 identical digits (e.g., 0000000000, 9999999999)
