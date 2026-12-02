@@ -18,7 +18,7 @@ export function Services() {
             <em className="text-oak not-italic">accountable</em> studio.
           </>
         }
-        description="Five practice areas under one roof — so your project moves forward without you ever having to translate between architect, contractor and designer."
+        description="Five practice areas under one roof in Bengaluru — architecture, 2D & 3D design, estimation, civil construction, and turnkey interior designing & execution."
         image="/assets/services/residential.webp"
       />
 
