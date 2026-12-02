@@ -36,7 +36,7 @@ export function Services() {
                 <AnimatedSection className={reversed ? "lg:order-2" : ""}>
                   <img
                     src={service.image}
-                    alt={service.title}
+                    alt={`${service.title} in Bengaluru — Lines & Designs`}
                     loading="lazy"
                     className="aspect-[4/3] w-full rounded-3xl object-cover"
                   />

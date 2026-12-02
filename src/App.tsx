@@ -25,11 +25,13 @@ function RouteFallback() {
 const SITE_NAME = "Lines & Designs";
 const SITE_URL = "https://linesanddesigns.in";
 
-const ROUTE_META: Record<string, { title: string; description: string }> = {
+const ROUTE_META: Record<string, { title: string; description: string; keywords?: string }> = {
   "/": {
     title: `${SITE_NAME} — Construction & Interior Designing Company in Bengaluru`,
     description:
       "Lines & Designs is a leading construction company and interior designing company in Bengaluru. Turnkey residential & commercial construction, architecture, 3D design, and luxury interiors.",
+    keywords:
+      "construction company in Bengaluru, interior designing company in Bengaluru, civil construction Bengaluru, home interiors Bengaluru, residential architects Bengaluru, 3D design Bengaluru, building construction Bengaluru, Lines and Designs",
   },
   "/about": {
     title: `About Us — Construction & Interior Design Studio in Bengaluru | ${SITE_NAME}`,
@@ -39,7 +41,9 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/services": {
     title: `Construction, Architecture & Interior Design Services in Bengaluru | ${SITE_NAME}`,
     description:
-      "Turnkey civil construction, interior designing & execution, architectural planning, 3D design, and estimation services in Bengaluru by Lines & Designs.",
+      "Architecture, 2D floor plans, 3D visualisation, cost estimation, civil construction, building construction, home renovations, landscaping, property management, home & corporate interiors, wall painting, wallpapers, stone paving & exterior cladding in Bengaluru.",
+    keywords:
+      "site inspection and marking Bengaluru, 2D floor plans Bengaluru, 3D visualisation walkthroughs Bengaluru, construction estimation Bengaluru, building construction Bengaluru, home renovations Bengaluru, landscaping Bengaluru, property management Bengaluru, home interiors Bengaluru, shop interiors Bengaluru, corporate house interiors Bengaluru, painting of walls Bengaluru, wallpapers Bengaluru, paving of stones Bengaluru, exterior cladding Bengaluru",
   },
   "/projects": {
     title: `Completed Construction & Interior Projects in Bengaluru | ${SITE_NAME}`,
@@ -68,7 +72,7 @@ function setMetaAttr(selector: string, attr: string, value: string) {
   if (el) el.setAttribute(attr, value);
 }
 
-/** Sets document.title, meta description, canonical URL, and social tags on each route change. */
+/** Sets document.title, meta description, keywords, canonical URL, and social tags on each route change. */
 function RouteMeta() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -81,6 +85,9 @@ function RouteMeta() {
 
     document.title = title;
     setMetaAttr('meta[name="description"]', "content", description);
+    if (route?.keywords) {
+      setMetaAttr('meta[name="keywords"]', "content", route.keywords);
+    }
     setMetaAttr('link[rel="canonical"]', "href", canonicalUrl);
     setMetaAttr('meta[property="og:title"]', "content", title);
     setMetaAttr('meta[property="og:description"]', "content", description);
