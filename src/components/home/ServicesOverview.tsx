@@ -15,7 +15,7 @@ export function ServicesOverview() {
           <SectionHeading
             eyebrow="What We Do"
             title="Full-service design, from sketch to handover"
-            description="One studio, every discipline — planning, interiors, joinery and execution. So you never have to juggle architects, contractors and vendors."
+            description="One Bengaluru construction and interior designing studio, every discipline — planning, civil construction, interiors, joinery and execution."
           />
           <AnimatedSection>
             <QuoteModal

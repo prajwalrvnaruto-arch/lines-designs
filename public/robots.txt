@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://linesanddesigns.in/sitemap.xml

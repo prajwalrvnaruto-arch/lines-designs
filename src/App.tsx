@@ -23,55 +23,70 @@ function RouteFallback() {
 }
 
 const SITE_NAME = "Lines & Designs";
+const SITE_URL = "https://linesanddesigns.in";
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/": {
-    title: `${SITE_NAME} — Spaces Designed Around You.`,
+    title: `${SITE_NAME} — Construction & Interior Designing Company in Bengaluru`,
     description:
-      "Bengaluru's interior design and architecture studio crafting warm, contemporary spaces designed around you. Residential, commercial, modular kitchens and more.",
+      "Lines & Designs is a leading construction company and interior designing company in Bengaluru. Turnkey residential & commercial construction, architecture, 3D design, and luxury interiors.",
   },
   "/about": {
-    title: `About Us — ${SITE_NAME}`,
+    title: `About Us — Construction & Interior Design Studio in Bengaluru | ${SITE_NAME}`,
     description:
-      "Meet Lines & Designs — a Bengaluru-based architecture, construction and interior design practice dedicated to crafting warm, contemporary spaces.",
+      "Meet Lines & Designs — a Bengaluru-based architecture, civil construction and interior designing company in Kothanur crafting warm, contemporary spaces.",
   },
   "/services": {
-    title: `Our Services — ${SITE_NAME}`,
+    title: `Construction, Architecture & Interior Design Services in Bengaluru | ${SITE_NAME}`,
     description:
-      "Architecture, design, estimation, civil construction and interior execution — explore what we do at Lines & Designs.",
+      "Turnkey civil construction, interior designing & execution, architectural planning, 3D design, and estimation services in Bengaluru by Lines & Designs.",
   },
   "/projects": {
-    title: `Our Projects — ${SITE_NAME}`,
+    title: `Completed Construction & Interior Projects in Bengaluru | ${SITE_NAME}`,
     description:
-      "Browse our portfolio of residential, commercial and apartment interior design projects in Bengaluru.",
+      "Browse completed residential villas, farmhouses, and turnkey interior design & construction projects delivered across Bengaluru and Karnataka.",
   },
   "/process": {
-    title: `Our Process — ${SITE_NAME}`,
+    title: `Our 4-Step Design & Construction Process | ${SITE_NAME} Bengaluru`,
     description:
-      "From initial consultation to final handover — discover the four-step design process behind every Lines & Designs project.",
+      "From initial consultation and 3D visualization to civil construction and final handover — discover how Lines & Designs delivers projects in Bengaluru.",
   },
   "/contact": {
-    title: `Contact Us — ${SITE_NAME}`,
+    title: `Contact ${SITE_NAME} — Kothanur, Bengaluru Construction & Interior Studio`,
     description:
-      "Get in touch with Lines & Designs in Bengaluru — phone, email, WhatsApp, or visit our studio in Kothanur, Bengaluru.",
+      "Get in touch with Lines & Designs in Kothanur, Bengaluru — call +91 90362 30549, WhatsApp, email, or visit our studio in Nakshathra Layout.",
   },
   "/get-a-quote": {
-    title: `Get a Quote — ${SITE_NAME}`,
+    title: `Get a Free Construction & Interior Design Quote in Bengaluru | ${SITE_NAME}`,
     description:
-      "Request a free quote for your interior design project. Tell us about your space and our team will get back to you within one working day.",
+      "Request a free quote for house construction, commercial fit-outs, or interior designing in Bengaluru. Our team replies within one working day.",
   },
 };
 
-/** Sets document.title and meta description on each route change. */
+function setMetaAttr(selector: string, attr: string, value: string) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
+/** Sets document.title, meta description, canonical URL, and social tags on each route change. */
 function RouteMeta() {
   const { pathname } = useLocation();
   useEffect(() => {
     const route = ROUTE_META[pathname];
-    document.title = route?.title ?? `${SITE_NAME} — Spaces Designed Around You.`;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && route?.description) {
-      metaDesc.setAttribute("content", route.description);
-    }
+    const title = route?.title ?? `${SITE_NAME} — Construction & Interior Designing Company in Bengaluru`;
+    const description =
+      route?.description ??
+      "Lines & Designs — architecture, civil construction and interior designing company in Bengaluru.";
+    const canonicalUrl = `${SITE_URL}${pathname === "/" ? "/" : pathname}`;
+
+    document.title = title;
+    setMetaAttr('meta[name="description"]', "content", description);
+    setMetaAttr('link[rel="canonical"]', "href", canonicalUrl);
+    setMetaAttr('meta[property="og:title"]', "content", title);
+    setMetaAttr('meta[property="og:description"]', "content", description);
+    setMetaAttr('meta[property="og:url"]', "content", canonicalUrl);
+    setMetaAttr('meta[name="twitter:title"]', "content", title);
+    setMetaAttr('meta[name="twitter:description"]', "content", description);
   }, [pathname]);
   return null;
 }

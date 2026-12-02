@@ -92,7 +92,7 @@ export function Hero() {
             variants={item}
             className="hidden mt-5 max-w-xl font-sans text-base leading-relaxed text-ivory/85 sm:block sm:mt-6 sm:text-lg"
           >
-            Warm, contemporary architecture &amp; interiors across Bengaluru — designed around how you live.
+            A Bengaluru construction &amp; interior designing company crafting warm, contemporary architecture and turnkey spaces around how you live.
           </motion.p>
 
           <motion.div
